@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import Dashboard from "./Dashboard";
 import '../styles/Main.css';
 
 export default function Main() {
@@ -11,16 +12,12 @@ export default function Main() {
         <Route path="entregas" element={<Entregas />} />
         <Route path="recebimentos" element={<Recebimentos />} />
         <Route path="perfil" element={<Perfil />} />
-        <Route path="configs" element={<Configs />} />
+        <Route path="configs" element={<Configs />}
 
         <Route path="*" element={<p>Página não encontrada.</p>} />
       </Routes>
     </main>
   );
-}
-
-function Dashboard() {
-  return <section className="page-content active">{/* HTML do #dashboard */}</section>;
 }
 
 function Produtos() {

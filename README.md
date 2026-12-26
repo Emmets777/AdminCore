@@ -1,75 +1,44 @@
-# React + TypeScript + Vite
+# AdminCore
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Painel administrativo construído com **React, TypeScript e Vite**, pensado como base para gerenciar um negócio: dashboard, produtos, entregas, recebimentos, perfil e configurações.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Navegação entre páginas com **React Router** (dashboard, produtos, entregas, recebimentos, perfil e configurações), incluindo rota de página não encontrada
+- Layout com componentes separados de **Aside**, **Header** e **Main**
+- **Tema claro/escuro** com Context API, persistido em `localStorage` e respeitando a preferência de tema do sistema na primeira visita
+- Tipagem da navegação com TypeScript (`PageId`, `NavItem`)
+- Ícones com React Icons
+- **Dashboard consumindo a API REST DummyJSON** com `fetch` em `useEffect`, interfaces TypeScript, `AbortController`, estados de loading, erro e lista vazia, busca por nome e cards de resumo (produtos, estoque total e avaliação média)
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- React Router DOM
+- React Icons
+- ESLint
 
-## Expanding the ESLint configuration
+## Como rodar
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Depois, abra o endereço que o Vite mostrar no terminal (geralmente `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Para gerar a versão de produção:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run build
 ```
+
+## Status
+
+Projeto em desenvolvimento. A estrutura de layout, rotas e tema está pronta; o Dashboard já consome dados reais de API REST; as demais páginas internas estão sendo construídas.
+
+## Autor
+
+Fabio — [@Emmets777](https://github.com/Emmets777)
